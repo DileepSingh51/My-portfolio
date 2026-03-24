@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dileep Singh Portfolio</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+.page:nth-child(1) {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+.page:nth-child(2) {
+  background: linear-gradient(135deg, #ff9966, #ff5e62);
+}
+.page:nth-child(3) {
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+}
+.page:nth-child(4) {
+  background: linear-gradient(135deg, #11998e, #38ef7d);
+}
+.page:nth-child(5) {
+  background: linear-gradient(135deg, #fc466b, #3f5efb);
+}
+
+.container {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.page {
+  display: none;
+  width: 100%;
+  max-width: 800px;
+  padding: 40px;
+  border-radius: 15px;
+}
+
+.active {
+  display: block;
+}
+
+img {
+  width: 150px;
+  border-radius: 50%;
+  margin: 20px 0;
+  border: 3px solid orange;
+}
+
+button {
+  margin: 20px;
+  padding: 10px 25px;
+  border: none;
+  background: orange;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="page active">
+    <h1>Dileep Singh</h1>
+    <img src="./d.jpeg.webp" alt="profile">
+
+    <p id="intro-text"></p>
+    <button onclick="nextPage()">Next</button>
+  </div>
+
+  <div class="page">
+    <h1>Education</h1>
+    <p>BS Computer Science<br>Quaid-i-Azam University</p>
+    <button onclick="prevPage()">Back</button>
+    <button onclick="nextPage()">Next</button>
+  </div>
+
+  <div class="page">
+    <h1>Skills</h1>
+    <p>Front-End & Back-End Development</p>
+    <button onclick="prevPage()">Back</button>
+    <button onclick="nextPage()">Next</button>
+  </div>
+
+  <div class="page">
+    <h1>Experience</h1>
+    <p>1 Year Experience in Web Development</p>
+    <button onclick="prevPage()">Back</button>
+    <button onclick="nextPage()">Next</button>
+  </div>
+
+  
+  <div class="page">
+    <h1>Contact</h1>
+    <p>
+      📧 Email: DileepsinghDGS@gmail.com <br><br>
+      Thank you for visiting my portfolio. <br>
+      I'm looking forward to working with you!
+    </p>
+    <button onclick="prevPage()">Back</button>
+  </div>
+
+</div>
+
+<script>
+let pages = document.querySelectorAll(".page");
+let current = 0;
+
+function showPage(index) {
+  pages.forEach(p => p.classList.remove("active"));
+  pages[index].classList.add("active");
+}
+
+function nextPage() {
+  if(current < pages.length -1){
+    current++;
+    showPage(current);
+  }
+}
+
+function prevPage() {
+  if(current > 0){
+    current--;
+    showPage(current);
+  }
+}
+
+const text = "Hi, I'm Dileep Singh 👋 Web Developer";
+let i = 0;
+
+function typeWriter() {
+  if(i < text.length){
+    document.getElementById("intro-text").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeWriter, 50);
+  }
+}
+window.onload = typeWriter;
+</script>
+
+</body>
+</html>
